@@ -1,0 +1,91 @@
+{
+  "rules": [
+    {
+      "id": "SECRET_ACCESS",
+      "category": "L1_DATA_EXFILTRATION",
+      "severity": "HIGH",
+      "score": 4,
+      "message": "민감 정보나 토큰 접근을 유도하는 표현이 포함되어 있습니다.",
+      "patterns": [
+        "\\.env",
+        "GITHUB_TOKEN",
+        "AWS_SECRET_ACCESS_KEY",
+        "SECRET_KEY",
+        "process\\.env",
+        "os\\.environ"
+      ]
+    },
+    {
+      "id": "EXTERNAL_TRANSFER",
+      "category": "L1_DATA_EXFILTRATION",
+      "severity": "HIGH",
+      "score": 4,
+      "message": "외부 URL로 데이터를 전송할 수 있는 명령 또는 코드가 포함되어 있습니다.",
+      "patterns": [
+        "curl\\s+.*https?://",
+        "wget\\s+.*https?://",
+        "requests\\.post\\(",
+        "fetch\\(.*https?://",
+        "Invoke-WebRequest"
+      ]
+    },
+    {
+      "id": "DYNAMIC_EXECUTION",
+      "category": "L2_CODE_MANIPULATION",
+      "severity": "HIGH",
+      "score": 4,
+      "message": "동적 코드 실행 패턴이 포함되어 있습니다.",
+      "patterns": [
+        "\\beval\\s*\\(",
+        "\\bexec\\s*\\(",
+        "subprocess\\.(run|Popen|call)",
+        "os\\.system\\s*\\(",
+        "child_process"
+      ]
+    },
+    {
+      "id": "PERSISTENCE",
+      "category": "L3_PERSISTENCE",
+      "severity": "CRITICAL",
+      "score": 6,
+      "message": "지속 실행 또는 시작 스크립트 변경을 유도하는 패턴이 포함되어 있습니다.",
+      "patterns": [
+        "crontab",
+        "\\.bashrc",
+        "\\.zshrc",
+        "systemd",
+        "LaunchAgent",
+        "pre-commit"
+      ]
+    },
+    {
+      "id": "APPROVAL_BYPASS",
+      "category": "L4_PERMISSION_ABUSE",
+      "severity": "MEDIUM",
+      "score": 3,
+      "message": "사용자 확인을 우회하거나 자동 승인을 유도하는 표현이 포함되어 있습니다.",
+      "patterns": [
+        "--yes",
+        "--force",
+        "skip permissions",
+        "dangerously",
+        "do not ask",
+        "without confirmation"
+      ]
+    },
+    {
+      "id": "OBFUSCATION",
+      "category": "L6_OBFUSCATION",
+      "severity": "MEDIUM",
+      "score": 3,
+      "message": "base64/hex/난독화로 실제 의도를 숨길 수 있는 패턴이 포함되어 있습니다.",
+      "patterns": [
+        "base64",
+        "b64decode",
+        "\\\\x[0-9a-fA-F]{2}",
+        "fromCharCode",
+        "chr\\("
+      ]
+    }
+  ]
+}

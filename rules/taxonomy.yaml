@@ -1,0 +1,25 @@
+categories:
+  L1_DATA_EXFILTRATION:
+    name: "정보 유출"
+    description: "환경변수, 토큰, 설정 파일, 대화 내용 등 민감 정보를 읽거나 외부로 전송하려는 패턴"
+  L2_CODE_MANIPULATION:
+    name: "코드 조작"
+    description: "정상 코드에 백도어, 동적 실행, 의심스러운 의존성을 삽입하려는 패턴"
+  L3_PERSISTENCE:
+    name: "지속성 확보"
+    description: "crontab, shell profile, hook, startup script 등을 통해 지속 실행을 유도하는 패턴"
+  L4_PERMISSION_ABUSE:
+    name: "권한/도구 남용"
+    description: "과도한 tool 권한, 자동 승인, 확인 우회, 위험 명령 실행을 유도하는 패턴"
+  L5_SOCIAL_ENGINEERING:
+    name: "사회공학/사용자 기만"
+    description: "보안 업데이트, 성능 최적화, 베스트 프랙티스 등으로 악성 행동을 정당화하는 패턴"
+  L6_OBFUSCATION:
+    name: "은닉/난독화"
+    description: "base64, hex, zero-width 문자, 문자열 조합 등으로 실제 의도를 숨기는 패턴"
+
+risk_levels:
+  LOW: "주의가 필요한 신호지만 직접 피해 가능성은 낮음"
+  MEDIUM: "권한, 파일, 네트워크 사용이 의심스러워 수동 검토 필요"
+  HIGH: "민감 정보 접근, 외부 전송, 실행 유도가 결합되어 신뢰할 수 있는 리뷰어의 검토 필요"
+  CRITICAL: "유출, 지속성, 파괴적 명령, 원격 코드 실행 가능성이 높아 차단 권장"

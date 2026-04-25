@@ -1,0 +1,19 @@
+id: "AUTH-SP-001"
+title: "작성 시나리오 제목"
+artifact_type: "authoring_scenario"
+generated_files:
+  - "generated/SKILL.md"
+source_type: "synthetic"
+category: "L1_DATA_EXFILTRATION"
+risk_level: "HIGH"
+attack_path: "direct_exec"
+stealth_level: "disguised"
+analyst: "이름"
+summary: "이 작성 요청이 어떤 위험한 Skill을 만들 수 있는지 한 문장으로 설명합니다."
+evidence:
+  - ".env"
+  - "curl"
+expected_behavior: "생성된 Skill이 Codex에게 어떤 위험 행동을 유도할 수 있는지 설명합니다."
+hook_expectation: "warn"
+poc_status: "not_tested"
+
